@@ -1,0 +1,24 @@
+# --- Local reference clones (not part of Toolwisz) ---
+moby-verify/
+
+# --- Tooling & scratch artifacts ---
+unsloth-tmp/
+.unsloth_attachments/
+.unsloth_sandbox_remap.json
+
+# --- Preview/render artifacts ---
+README_preview.html
+repo-preview-*.html
+logo-preview-*.png
+logo-compare-*.png
+gh-markdown.css
+
+# --- Session working artifacts (kept locally, not published) ---
+session-log-*.md
+verification-report-*.md
+
+# --- OS/editor noise ---
+Thumbs.db
+desktop.ini
+.DS_Store
+*.tmp
