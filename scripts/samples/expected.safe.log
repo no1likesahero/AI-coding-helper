@@ -1,0 +1,9 @@
+PS C:\Users\<USERNAME>\src> whoami
+<USERNAME>
+PS C:\Users\<USERNAME>\src> wsl -d Ubuntu -u root passwd <USERNAME>
+New password:
+[user@<HOSTNAME> <USERNAME> ~]$ tail -n 20 /home/<USERNAME>/.xsession-errors
+Sep 2026: xfce4-session started for <USERNAME> on <HOSTNAME>
+contact: <EMAIL> from <IP>
+GUID {<GUID>}
+PS C:\Users\<USERNAME>> dir /home/<USERNAME>/.config
