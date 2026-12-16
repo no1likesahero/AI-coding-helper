@@ -1,0 +1,62 @@
+<!-- Pending verification: YAML issue form not yet submitted on a live repo.
+     Form elements use only documented types: markdown, input, textarea,
+     dropdown, checkboxes. -->
+name: Bug report
+description: Report something that is not working (docs, scripts, or tooling).
+title: "[Bug]: "
+labels:
+  - bug
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to fill out this bug report.
+        Please search existing issues first, and read CONTRIBUTING.md.
+        Remember: use placeholders like <USERNAME>, <HOSTNAME> in pasted
+        output — never real identifiers.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: A clear description of the problem.
+      placeholder: What did you expect vs. what actually happened?
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: One command or action per line where possible.
+      placeholder: |
+        1. Run `.<script>` ...
+        2. Observe ...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      description: Which part of the repo is affected?
+      multiple: false
+      options:
+        - docs/guides
+        - docs language pages (non-English)
+        - scripts/
+        - root files (README, CONTRIBUTING, SECURITY, LICENSE)
+        - other
+      default: 0
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, shell, tool versions. Use placeholders for identifiers.
+      placeholder: "e.g. Windows 11, PowerShell 7.x, <HOSTNAME>"
+  - type: checkboxes
+    id: coc
+    attributes:
+      label: Code of Conduct
+      options:
+        - label: I have read and agree to follow the Code of Conduct
+          required: true
