@@ -1,0 +1,15 @@
+# Toolwisz line-ending policy
+* text=auto
+
+# Must stay LF - run on Linux CI / GitHub Actions
+*.sh    text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf
+*.md    text eol=lf
+*.json  text eol=lf
+*.py    text eol=lf
+
+# Native Windows - CRLF is correct
+*.ps1   text eol=crlf
+*.bat   text eol=crlf
+*.cmd   text eol=crlf
