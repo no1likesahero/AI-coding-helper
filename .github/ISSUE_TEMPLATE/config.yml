@@ -1,0 +1,13 @@
+<!-- Pending verification: config.yml not yet tested on a live GitHub repo. -->
+# Customizes the issue-template chooser shown when creating a new issue.
+# Note: URLs below use the CURRENT repo name (AI-coding-helper). GitHub
+# redirects old-name links after the pending rename to Toolwisz, so no
+# update is required post-rename.
+blank_issues_enabled: false
+contact_links:
+  - name: Security policy
+    url: https://github.com/no1likesahero/AI-coding-helper/blob/main/SECURITY.md
+    about: Please report security vulnerabilities per SECURITY.md (best effort, target 7 days).
+  - name: Documentation
+    url: https://github.com/no1likesahero/AI-coding-helper/tree/main/docs
+    about: Check existing docs and guides before opening an issue.
