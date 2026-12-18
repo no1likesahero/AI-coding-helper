@@ -1,0 +1,21 @@
+---
+name: Documentation feedback
+about: Suggest an improvement to a guide or page (any language)
+title: "[Docs]: "
+labels:
+  - documentation
+---
+
+<!-- Pending verification: Markdown template not yet tested on a live repo. -->
+
+**Goal** (what should this page/doc help the reader achieve?)
+
+
+**Page / path** (e.g. `docs/guides/hidden-folders.md`, `docs/uk/README.md`)
+
+
+**Suggested change**
+
+
+**Pending-verification impact** (does this affect any "Pending verification" label on the page?)
+
