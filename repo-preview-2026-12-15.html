@@ -1,0 +1,610 @@
+<!DOCTYPE html><html><head><meta charset='utf-8'><title>Toolwisz — GitHub-style preview</title><style>
+:root {
+  --bg: #ffffff; --fg: #1F2328; --border: #d0d7de; --border-soft: #d8dee4;
+  --code-bg: #f0f1f2; --pre-bg: #f6f8fa; --nav-bg: #f6f8fa; --stripe: #f6f8fa;
+  --link: #0969da; --muted: #59636e; --quote: #d0d7de;
+}
+html[data-theme="dark"] {
+  --bg: #0d1117; --fg: #e6edf3; --border: #30363d; --border-soft: #30363d;
+  --code-bg: #262c36; --pre-bg: #151b23; --nav-bg: #010409; --stripe: #161b22;
+  --link: #58a6ff; --muted: #8b949e; --quote: #30363d;
+}
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif;
+       color: var(--fg); background: var(--bg); margin: 0; }
+.wrap { max-width: 1012px; margin: 0 auto; padding: 24px 32px 80px; }
+nav { position: sticky; top: 0; background: var(--nav-bg); border-bottom: 1px solid var(--border);
+       padding: 10px 32px; font-size: 14px; z-index: 10; }
+nav a { color: var(--link); text-decoration: none; margin-right: 18px; font-weight: 600; }
+h1, h2 { border-bottom: 1px solid var(--border-soft); padding-bottom: .3em; font-weight: 600; }
+h1 { font-size: 2em; } h2 { font-size: 1.5em; } h3 { font-size: 1.25em; font-weight: 600; }
+a { color: var(--link); text-decoration: none; } a:hover { text-decoration: underline; }
+code { background: var(--code-bg); padding: .2em .4em; border-radius: 6px; font-size: 85%;
+       font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }
+pre { background: var(--pre-bg); padding: 16px; border-radius: 6px; overflow: auto; font-size: 85%; }
+pre code { background: none; padding: 0; }
+table { border-collapse: collapse; margin: 16px 0; display: block; overflow: auto; }
+table th, table td { border: 1px solid var(--border); padding: 6px 13px; }
+table tr:nth-child(2n) { background: var(--stripe); }
+blockquote { border-left: 4px solid var(--quote); margin: 0 0 16px; padding: 0 16px; color: var(--muted); }
+img { max-width: 100%; }
+hr { border: 0; border-top: 2px solid var(--border-soft); height: 1px; }
+.filebox { border: 1px solid var(--border); border-radius: 6px; margin: 24px 0; }
+.filehead { background: var(--nav-bg); border-bottom: 1px solid var(--border); padding: 8px 16px;
+            font-weight: 600; font-size: 14px; border-radius: 6px 6px 0 0; }
+.filebody { padding: 24px 32px; }
+.row { padding: 6px 0; font-size: 14px; border-bottom: 1px solid var(--stripe); }
+.ic { margin-right: 6px; }
+.meta { color: var(--muted); font-size: 13px; }
+#themeToggle { position: fixed; top: 8px; right: 16px; z-index: 20; cursor: pointer;
+  background: var(--pre-bg); color: var(--fg); border: 1px solid var(--border);
+  border-radius: 6px; padding: 4px 12px; font-size: 13px; font-weight: 600; }
+</style></head><body><nav><a href="#tree">Files</a><a href="#readme">README.md</a><a href="#contributing">CONTRIBUTING.md</a><a href="#security">SECURITY.md</a><a href="#license">LICENSE</a></nav><button id="themeToggle" onclick="toggleTheme()">Light / Dark</button><div class="wrap"><h1 id="tree">Toolwisz — repository preview</h1><p class="meta">Branch <b>main</b> · 31 tracked files · rendered as GitHub would show it</p><div class="filebox"><div class="filehead">📂 Repo files (tracked in git)</div><div class="filebody"><div class="row" style="padding-left:0px"><span class="ic">📁</span> assets</div><div class="row" style="padding-left:16px"><span class="ic">📄</span> logo.svg</div><div class="row" style="padding-left:0px"><span class="ic">📁</span> docs</div><div class="row" style="padding-left:16px"><span class="ic">📁</span> en</div><div class="row" style="padding-left:32px"><span class="ic">📄</span> README.md</div><div class="row" style="padding-left:16px"><span class="ic">📁</span> guides</div><div class="row" style="padding-left:32px"><span class="ic">📄</span> gnome-ubuntu-on-windows.md</div><div class="row" style="padding-left:32px"><span class="ic">📄</span> hidden-folders.md</div><div class="row" style="padding-left:32px"><span class="ic">📄</span> linux-basics.md</div><div class="row" style="padding-left:32px"><span class="ic">📄</span> nixos-gui-over-cli.md</div><div class="row" style="padding-left:32px"><span class="ic">📄</span> powershell-fault-tolerance.md</div><div class="row" style="padding-left:32px"><span class="ic">📄</span> powershell-vscode.md</div><div class="row" style="padding-left:32px"><span class="ic">📄</span> remove-copilot.md</div><div class="row" style="padding-left:32px"><span class="ic">📄</span> xrdp-auth-and-keploy-github.md</div><div class="row" style="padding-left:16px"><span class="ic">📁</span> pa</div><div class="row" style="padding-left:32px"><span class="ic">📄</span> README.md</div><div class="row" style="padding-left:16px"><span class="ic">📁</span> ps</div><div class="row" style="padding-left:32px"><span class="ic">📄</span> README.md</div><div class="row" style="padding-left:16px"><span class="ic">📁</span> sd</div><div class="row" style="padding-left:32px"><span class="ic">📄</span> README.md</div><div class="row" style="padding-left:16px"><span class="ic">📁</span> uk</div><div class="row" style="padding-left:32px"><span class="ic">📄</span> README.md</div><div class="row" style="padding-left:32px"><span class="ic">📄</span> testing.md</div><div class="row" style="padding-left:16px"><span class="ic">📁</span> ur</div><div class="row" style="padding-left:32px"><span class="ic">📄</span> README.md</div><div class="row" style="padding-left:0px"><span class="ic">📁</span> scripts</div><div class="row" style="padding-left:16px"><span class="ic">📁</span> samples</div><div class="row" style="padding-left:32px"><span class="ic">📄</span> expected.safe.log</div><div class="row" style="padding-left:32px"><span class="ic">📄</span> sample-prompt.log</div><div class="row" style="padding-left:16px"><span class="ic">📄</span> Anonymize.cmd</div><div class="row" style="padding-left:16px"><span class="ic">📄</span> anonymize.py</div><div class="row" style="padding-left:0px"><span class="ic">📄</span> .gitignore</div><div class="row" style="padding-left:0px"><span class="ic">📄</span> CONTRIBUTING.md</div><div class="row" style="padding-left:0px"><span class="ic">📄</span> Docker-Desktop-Diagnose.ps1</div><div class="row" style="padding-left:0px"><span class="ic">📄</span> Find-DockerMsi.ps1</div><div class="row" style="padding-left:0px"><span class="ic">📄</span> LICENSE</div><div class="row" style="padding-left:0px"><span class="ic">📄</span> README.md</div><div class="row" style="padding-left:0px"><span class="ic">📄</span> Run-Validate-WslDesktop.cmd</div><div class="row" style="padding-left:0px"><span class="ic">📄</span> SECURITY.md</div><div class="row" style="padding-left:0px"><span class="ic">📄</span> Uninstall-And-Install-Docker.ps1</div><div class="row" style="padding-left:0px"><span class="ic">📄</span> Validate-WslDesktop.ps1</div><div class="row" style="padding-left:0px"><span class="ic">📄</span> wsl-ubuntu-setup-guide.md</div></div></div><div class="filebox"><div class="filehead" id="readme">📄 README.md</div><div class="filebody"><div align="center">
+
+<img src="assets/logo.svg" alt="Toolwisz logo (placeholder artwork)" width="200" title="Placeholder logo - final branding pending">
+
+*Placeholder logo — final branding pending.*
+
+# 🛡️ Toolwisz
+
+**A documentation system built around our codebase for working safely with
+the tools you have access to — safe coding, isolation practices, and making
+every tool in your kit do its job without blowing up your machine.**
+
+[![Docs](https://img.shields.io/badge/docs-passing-brightgreen)](#-documentation)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-orange)](CONTRIBUTING.md)
+
+[🇬🇧 English](#-english) · [🇺🇦 Українська](#-українська) · [🇵🇰 اردو](#-اردو) · [🇵🇰 پنجابی](#-پنجابی-punjabi) · [🇵🇰 پښتو](#-پښتو-pashto) · [🇵🇰 سنڌي](#-سنڌي-sindhi)
+
+**[📖 Read the documentation →](#-documentation)** · safe coding & isolation
+practices, kept next to the code they describe
+
+</div>
+
+<hr />
+<h2 id="english">🇬🇧 English</h2>
+<h3 id="what-is-this">What is this?</h3>
+<p><code>Toolwisz</code> is a living documentation system, tightly coupled to this
+repository's code, that helps developers learn:</p>
+<ul>
+<li><strong>Safe coding techniques</strong> — input validation, least privilege, secret
+  handling, and secure dependency management.</li>
+<li><strong>Isolation practices</strong> — sandboxed execution, container hardening,
+  network segmentation, and process separation for untrusted code.</li>
+</ul>
+<h3 id="structure">Structure</h3>
+<pre><code>docs/
+├── en/          # English  — language index
+├── uk/          # Українська — index + testing.md
+├── ur/          # اردو     — language index
+├── pa/          # پنجابی   — language index
+├── ps/          # پښتو     — language index
+├── sd/          # سنڌي     — language index
+└── guides/      # Codebase walkthroughs &amp; examples (English, canonical)
+</code></pre>
+<p>Each language folder holds a one-page index linking to the guides. The guide
+files themselves live once, in <code>docs/guides/</code>, so links never break when a
+translation lands.</p>
+<h3 id="contributing">Contributing</h3>
+<ol>
+<li>Fork the repo and create your branch (<code>git checkout -b fix/your-fix</code>).</li>
+<li>Add or update your language section.</li>
+<li>Open a pull request.</li>
+</ol>
+<hr />
+<h2 id="_1">🇺🇦 Українська</h2>
+<h3 id="_2">Що це таке?</h3>
+<p><code>Toolwisz</code> — це жива система документації, тісно пов'язана з кодом цього
+репозиторію, яка допомагає розробникам опанувати:</p>
+<ul>
+<li><strong>Безпечні методи програмування</strong> — перевірка вхідних даних,
+  принцип найменших привілеїв, робота з секретами та безпечне керування
+  залежностями.</li>
+<li><strong>Практики ізоляції</strong> — пісочниці (sandbox), зміцнення контейнерів,
+  сегментація мережі та відокремлення процесів для недовіреного коду.</li>
+</ul>
+<h3 id="_3">Структура</h3>
+<p>Документація жорстко прив'язана до коду: кожен розділ посилається на
+конкретні файли та приклади у репозиторії.</p>
+<h3 id="_4">Як зробити внесок</h3>
+<ol>
+<li>Зробіть форк репозиторію та створіть гілку (<code>git checkout -b fix/your-fix</code>).</li>
+<li>Додайте або оновіть розділ своєю мовою.</li>
+<li>Створіть pull request.</li>
+</ol>
+<hr />
+<h2 id="urdu">🇵🇰 اردو (Urdu)</h2>
+<blockquote>
+<p>یہ حصہ دائیں سے بائیں (RTL) لکھا جاتا ہے۔</p>
+</blockquote>
+<h3 id="_5">یہ کیا ہے؟</h3>
+<p><code>Toolwisz</code> اس ریپوزٹری کے کوڈ سے جُڑی ہوئی ایک زندہ دستاویزاتی نظام ہے
+جو ڈویلپرز کو سیکھنے میں مدد کرتا ہے:</p>
+<ul>
+<li><strong>محفوظ کوڈنگ کی تکنیکیں</strong> — ان پٹ کی توثیق، کم از کم اختیارات کا اصول،
+  خفیہ معلومات کا استعمال، اور محفوظ ڈپینڈنسی مینجمنٹ۔</li>
+<li><strong>علیحدگی (Isolation) کی طریقوں</strong> — سینڈ باکس ایکسیکوشن، کنٹینر ہارڈننگ،
+  نیٹ ورک سگمنٹیشن، اور ناقص اعتماد والے کوڈ کے لیے پروسیس علیحدگی۔</li>
+</ul>
+<h3 id="_6">حصہ ڈالنا</h3>
+<ol>
+<li>ریپو کو فورک کریں اور برانچ بنائیں (<code>git checkout -b fix/your-fix</code>)۔</li>
+<li>اپنی زبان کا حصہ شامل یا اپ ڈیٹ کریں۔</li>
+<li>پول ریکویسٹ کھولیں۔</li>
+</ol>
+<hr />
+<h2 id="punjabi">🇵🇰 پنجابی (Punjabi)</h2>
+<blockquote>
+<p>یہ حصہ دائیں سے بائیں (RTL) لکھا جاتا ہے۔</p>
+</blockquote>
+<h3 id="_7">ایہ کیا ہے؟</h3>
+<p><code>Toolwisz</code> اس ریپوزٹری کے کوڈ نال جُڑا ہویا اک زندہ دستاویزی نظام ہے
+جیہڑا ڈویلپرز نوں سیکھن وچ مدد کردا ہے:</p>
+<ul>
+<li><strong>محفوظ کوڈنگ دیاں تکنیکاں</strong> — ان پٹ دی توثیق، کم توں کم اختیارات دا اصول،
+  خفیہ معلومات دا استعمال، تے محفوظ ڈپینڈنسی مینجمنٹ۔</li>
+<li><strong>علیحدگی (Isolation) دیاں طریقے</strong> — سینڈ باکس ایکسیکوشن، کنٹینر ہارڈننگ،
+  نیٹ ورک سگمنٹیشن، تے ناقص اعتماد والے کوڈ کیتے پروسیس علیحدگی۔</li>
+</ul>
+<h3 id="_8">حصہ ڈالنا</h3>
+<ol>
+<li>ریپو نوں فورک کریو تے برانچ بناؤ (<code>git checkout -b fix/your-fix</code>)۔</li>
+<li>اپنی زبان دا حصہ شامل یا اپ ڈیٹ کریو۔</li>
+<li>پول ریکویسٹ کھولیں۔</li>
+</ol>
+<hr />
+<h2 id="pashto">🇵🇰 پښتو (Pashto)</h2>
+<blockquote>
+<p>دا برخه د ښي څخه کیڼ (RTL) لیکل کیږي.</p>
+</blockquote>
+<h3 id="_9">دا څه دی؟</h3>
+<p><code>Toolwisz</code> د دې ریپوزیټري کوډ سره تړلی یو ژوندی اسنادي سیستم دی چې
+پروګرامرانو ته د دې لارې چارې ورکوي:</p>
+<ul>
+<li><strong>خوندي کوډ تګلورې</strong> — د ننوتلي معلوماتو تاييد، د لږ تر لږه اختياراتو اصل،
+  د پټو معلوماتو کارونه، او خوندي د ڈپینڈنسي مديريت.</li>
+<li><strong>جداهتوب (Isolation) تګلورې</strong> — سينډ باکس اجرا، د کنټينر کلکوالی،
+  د شبکې وېش، او د ناخپلې وړ کوډ لپاره د پروسیس جدايا.</li>
+</ul>
+<h3 id="_10">ونډه ورکول</h3>
+<ol>
+<li>ریپوزیټري فورک کړئ او څانګه جوړه کړئ (<code>git checkout -b fix/your-fix</code>).</li>
+<li>د خپلې ژبې برخه ورگډه یا تازه کړئ.</li>
+<li>پول ریکويست پرانيزه کړئ.</li>
+</ol>
+<hr />
+<h2 id="sindhi">🇵🇰 سنڌي (Sindhi)</h2>
+<blockquote>
+<p>هي حصو ساڻي کان کاٻي (RTL) لکيو ويندو آهي.</p>
+</blockquote>
+<h3 id="_11">هي ڇا آهي؟</h3>
+<p><code>Toolwisz</code> هن رپوزيٽري جي ڪوڊ سان ڳنڍيل هڪ زنده دستاويزي نظام آهي جيڪو
+ڊولپرز کي سکڻ ۾ مدد ڪري ٿو:</p>
+<ul>
+<li><strong>محفوظ ڪوڊنگ جون طريقون</strong> — ان پٽ جي تصديق، گهٽ ۾ گهٽ اختيارن جو اصول،
+  خفي اطلاعات جو استعمال، ۽ محفوظ ڊپينڊنسي مئنيجمينٽ.</li>
+<li><strong>علیدگي (Isolation) جون طريقون</strong> — سينڊ باڪس عملي ڪرڻ، ڪنٽينر هارڊننگ،
+  نيٽ ورڪ سيگمينٽيشن، ۽ غير معتمد ڪوڊ لاءِ پروسيس علیدگي.</li>
+</ul>
+<h3 id="_12">حصو وجهڻ</h3>
+<ol>
+<li>رپوزيٽري فورڪ ڪريو ۽ برانچ ٺاهيو (<code>git checkout -b fix/your-fix</code>).</li>
+<li>پنهنجي ٻوليءَ جو حصو شامل يا اپڊيٽ ڪريو.</li>
+<li>پول رڪويٽ کوليو.</li>
+</ol>
+<hr />
+<h2 id="ascii-fundamentals">⌨️ ASCII Fundamentals</h2>
+<p><em>(Available in English; translations tracked in <code>docs/&lt;lang&gt;/ascii.md</code>.)</em></p>
+<h3 id="what-is-ascii">What is ASCII?</h3>
+<p><strong>ASCII</strong> (American Standard Code for Information Interchange) is a character
+encoding standard that assigns a numeric code (0–127) to each character:
+letters, digits, punctuation, and control codes. It uses <strong>7 bits</strong> per
+character, so a plain ASCII byte is always <code>0xxxxxxx</code> (values 0–127).</p>
+<p>The character set has three groups:</p>
+<table>
+<thead>
+<tr>
+<th>Range</th>
+<th>Codes</th>
+<th>Contents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Control</td>
+<td>0–31, 127</td>
+<td>Non-printable codes: NUL (0), LF/newline (10), CR (13), ESC (27)</td>
+</tr>
+<tr>
+<td>Digits &amp; punctuation</td>
+<td>32–64, 91–96, 123–126</td>
+<td>Space (32), <code>!</code>–<code>/</code>, <code>:</code>–<code>@</code>, <code>[</code>–<code>`</code>, <code>{</code>–<code>~</code></td>
+</tr>
+<tr>
+<td>Letters</td>
+<td>65–90 (A–Z), 97–122 (a–z)</td>
+<td>Uppercase and lowercase</td>
+</tr>
+</tbody>
+</table>
+<h3 id="how-it-works">How it works</h3>
+<p>Every character is just a number, which makes text processing predictable:</p>
+<ul>
+<li><code>'A'</code> = <strong>65</strong>, <code>'a'</code> = <strong>97</strong> — uppercase is exactly <strong>32 less</strong> than
+  lowercase (<code>ord('a') - 32 == ord('A')</code>)</li>
+<li><code>'0'</code> = <strong>48</strong>, so digits are contiguous: <code>'5' - '0' == 5</code></li>
+<li>Space = <strong>32</strong>; printable characters run from 32 to 126</li>
+<li>Anything above 127 is <strong>not</strong> ASCII — that is where UTF-8 extensions
+  (é, 中文, 🛡️) live, and where encoding bugs start</li>
+</ul>
+<pre><code class="language-python"># Inspecting and building characters
+ord('A')        # 65
+chr(127)        # '\x7f' (DEL, a control character)
+
+# Case conversion by offset — the classic ASCII trick
+upper = chr(ord(c) - 32) if 'a' &lt;= c &lt;= 'z' else c
+
+# Checking input is safe ASCII (a common validation step)
+def is_ascii(s: str) -&gt; bool:
+    return all(ord(ch) &lt; 128 for ch in s)
+</code></pre>
+<pre><code class="language-bash"># View the full table on any Unix-like system
+man ascii
+</code></pre>
+<h3 id="why-it-matters-for-safe-coding">Why it matters for safe coding</h3>
+<ul>
+<li><strong>Input validation</strong> — reject or strip non-ASCII input where a protocol or
+  field requires it (headers, filenames, identifiers).</li>
+<li><strong>Homoglyph attacks</strong> — attackers substitute look-alike Unicode characters
+  (e.g., Cyrillic <code>а</code> for Latin <code>a</code>, codepoint 1073 vs 97). ASCII-only checks
+  catch these.</li>
+<li><strong>Portability</strong> — ASCII-only filenames, identifiers, and config files avoid
+  mojibake across systems and locales.</li>
+<li><strong>Protocol constraints</strong> — HTTP headers, CSV, and many wire formats are
+  defined as ASCII-only; non-ASCII bytes cause silent corruption or
+  injection if not encoded properly.</li>
+</ul>
+<h3 id="practical-ways-to-learn">Practical ways to learn</h3>
+<ol>
+<li><strong>Browse a reference table</strong> — <a href="https://www.asciitable.com">asciitable.com</a>
+   or the
+   <a href="https://en.wikipedia.org/wiki/ASCII">Wikipedia ASCII article</a> — both list
+   every code with its symbol and name.</li>
+<li><strong>Play with a converter</strong> — enter text at
+   <a href="https://www.ascii-code.com">ascii-code.com</a> to see decimal, hex, binary,
+   and octal values side by side.</li>
+<li><strong>Memorize the anchor points</strong>, not all 128 codes: <code>0</code>=NUL, <code>10</code>=LF,
+   <code>32</code>=space, <code>48</code>='0', <code>65</code>='A', <code>97</code>='a'. Everything else derives from
+   these six.</li>
+<li><strong>Experiment in a REPL</strong> — <code>ord()</code>, <code>chr()</code>, and <code>bytes</code> literals make the
+   mapping tangible in minutes.</li>
+<li><strong>Read the control characters</strong> — run <code>man ascii</code> and learn why files end
+   with a newline (10) and why terminals beep (7, BEL).</li>
+</ol>
+<hr />
+<h2 id="documentation">📖 Documentation</h2>
+<p><strong>Read the docs before you change anything.</strong> Toolwisz is documentation-first:
+every section in this README is a summary, and the authoritative detail lives in
+<a href="docs"><code>docs/</code></a>, versioned alongside the code it describes.</p>
+<table>
+<thead>
+<tr>
+<th>Where</th>
+<th>What you'll find</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="docs"><code>docs/</code></a></td>
+<td>The documentation tree — start here</td>
+</tr>
+<tr>
+<td><a href="docs/guides"><code>docs/guides/</code></a></td>
+<td>Codebase walkthroughs and practical, step-by-step guides</td>
+</tr>
+</tbody>
+</table>
+<h3 id="guides">Guides</h3>
+<ul>
+<li><a href="docs/guides/linux-basics.md">How Linux Works — and How It Differs from Windows</a></li>
+<li><a href="docs/guides/remove-copilot.md">Removing GitHub Copilot from VS Code and Visual Studio</a></li>
+<li><a href="docs/guides/nixos-gui-over-cli.md">NixOS GUI over CLI</a> — GNOME workflow + planned XFCE hardware-revival setup</li>
+<li><a href="docs/guides/powershell-vscode.md">PowerShell in VS Code — and How I Got Here</a> — the origin story and safe PowerShell habits</li>
+<li><a href="docs/guides/powershell-fault-tolerance.md">Fault-Tolerant PowerShell — Click-to-Run &amp; Copy-Paste</a> — wrappers, exit codes, and rules every snippet in these docs must pass</li>
+<li><a href="docs/guides/xrdp-auth-and-keploy-github.md">xrdp Login Fix + Keploy/GitHub Setup</a> — RDP into the WSL Linux desktop on <code>localhost:3390</code>, and Keploy sign-in via GitHub</li>
+<li><a href="wsl-ubuntu-setup-guide.md">WSL Ubuntu Setup Guide</a> — install WSL, run Linux GUI apps with WSLg, and host a full Linux desktop with xrdp</li>
+<li><a href="docs/guides/hidden-folders.md">How Hidden Folders Work</a> — dot-prefix convention vs the Windows hidden attribute, show/hide commands per platform, and why hidden ≠ safe</li>
+<li><a href="docs/guides/gnome-ubuntu-on-windows.md">Ubuntu + GNOME on Windows</a> — the real story: a blocked Docker Desktop MSI, stale Docker in WSL, WSLg, xrdp on 3390, and how it all got fixed</li>
+</ul>
+<hr />
+<h2 id="i-information">ℹ️ Information</h2>
+<p>Reference projects tracked alongside Toolwisz's safety and isolation guidance:</p>
+<ul>
+<li>
+<p><strong><a href="https://github.com/agelesslinux/agelesslinux">agelesslinux</a></strong> — Linux
+  distro and software; a Debian fork created in protest of OS-level
+  age-verification laws. <strong>No license declared</strong> in the repository (GitHub
+  reports no license file), so reuse terms are unspecified — reference only.</p>
+</li>
+<li>
+<p><strong><a href="https://github.com/BryanLunduke/DoesItAgeVerify">DoesItAgeVerify</a></strong> —
+  Bryan Lunduke's living list of operating systems and their status on
+  OS-level age-verification laws (passed / proposed / withdrawn;
+  implemented / planned / uncertain). Upstream license: <strong>BSD 2-Clause
+  (© 2026 Bryan Lunduke)</strong>.</p>
+</li>
+<li>
+<p><strong><a href="https://github.com/torvalds/linux">torvalds/linux</a></strong> — the Linux kernel
+  source tree, Linus Torvalds' canonical GitHub mirror used for kernel
+  development. The subject of Toolwisz's Linux guidance (see
+  <a href="docs/guides/linux-basics.md">linux-basics</a>). Upstream license: <strong>GPL-2.0
+  only, with the explicit Linux-syscall-note exception</strong> (per its <code>COPYING</code>
+  file, which also notes that other licenses may apply to individual files).</p>
+</li>
+<li>
+<p><strong><a href="https://github.com/git/git">git/git</a></strong> — the official source repository
+  for Git, the distributed version-control system this repo's whole workflow
+  (and the hidden <code>.git</code> folder explained in
+  <a href="docs/guides/hidden-folders.md">hidden-folders</a>) depends on. Upstream
+  license: <strong>GPL-2.0 only</strong> (per its <code>COPYING</code> file).</p>
+</li>
+<li>
+<p><strong><a href="https://github.com/riscv">riscv</a></strong> — the official GitHub organization of
+  the RISC-V open-standard instruction-set architecture (riscv.org, verified
+  org; ~80 public repos covering specs, toolchains, and ports). The Linux
+  implementation is confirmed working: the mainline kernel supports <code>riscv64</code>,
+  and Debian 13 "trixie" was the first release to officially ship riscv64.
+  Note: licenses vary per repository (specifications vs. toolchains) — check
+  each repo individually.</p>
+</li>
+<li>
+<p><strong><a href="https://github.com/raspberrypi">raspberrypi</a></strong> — the official Raspberry
+  Pi organization (raspberrypi.com; 100+ public repos covering firmware,
+  kernel forks, and tools). The Linux implementation works: Raspberry Pi OS
+  is Debian-based, and the mainline kernel supports Raspberry Pi hardware —
+  the org's <a href="https://github.com/raspberrypi/linux"><code>linux</code></a> and
+  <a href="https://github.com/raspberrypi/firmware"><code>firmware</code></a> repos are the
+  reference trees. Note: there is no blanket license — the
+  <a href="https://github.com/raspberrypi/firmware"><code>firmware</code></a> repo has no single
+  LICENSE file (per its README: GPU firmware/bootloader is covered by
+  <code>boot/LICENCE.broadcom</code>, kernel builds by the GPL), and the <code>linux</code> fork is
+  GPL-2.0 only with the Linux-syscall-note exception (same <code>COPYING</code> as
+  torvalds/linux) — check each repo individually.</p>
+</li>
+</ul>
+<hr />
+<h2 id="attributions">🙏 Attributions</h2>
+<p>This open-source project builds on the following work:</p>
+<ul>
+<li>
+<p><strong><a href="https://github.com/dmno-dev/varlock">Varlock</a></strong> — AI-safe <code>.env</code> files:
+  schemas for environment variables that let AI agents work with context
+  without accessing secrets, built by <a href="https://varlock.dev">DMNO Inc.</a>
+  (see also <a href="https://github.com/dmno-dev/varlock">@env-spec</a>, the DSL it is
+  built on). Upstream license: MIT (© 2026 DMNO Inc.).</p>
+</li>
+<li>
+<p><strong><a href="https://github.com/unslothai/unsloth">Unsloth</a></strong> — open-source framework
+  for running and training AI models locally: faster LLM fine-tuning and
+  inference with reduced VRAM. Toolwisz's documentation was authored with
+  <a href="https://unsloth.ai">Unsloth Studio</a> (see
+  <a href="#-ai-assistance">AI Assistance</a> below). Upstream license: Apache-2.0
+  (Studio UI: AGPL-3.0).</p>
+</li>
+<li>
+<p><strong><a href="https://github.com/ChrisTitusTech/winutil">winutil</a></strong> — Chris Titus
+  Tech's Windows Utility: install programs, apply tweaks, fixes, and updates
+  from one script. Credited as a reference point for the Windows tooling that
+  Toolwisz's safety and isolation guidance talks about. Upstream license:
+  MIT (© 2022 CT Tech Group LLC). Attribution kept per maintainer decision.</p>
+</li>
+</ul>
+<!-- Add further attributions here as more upstream projects are used. -->
+
+<h3 id="contributors">👥 Contributors</h3>
+<ul>
+<li><strong>no1likesahero</strong> — The Ward Studios (<code>no1likesahero@thewardstudios.cloud</code>)</li>
+</ul>
+<h3 id="ai-assistance">🤖 AI Assistance</h3>
+<p>This README and its documentation system were created with the assistance of
+an AI coding agent — <strong>Qwen3.5</strong> (model card:
+<a href="https://huggingface.co/Qwen">huggingface.co/Qwen</a>) running through
+<strong><a href="https://unsloth.ai">Unsloth Studio</a></strong> — using the following capabilities:</p>
+<table>
+<thead>
+<tr>
+<th>Capability</th>
+<th>Tool used</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Web research</td>
+<td><code>web_search</code> — fetching current facts &amp; repo links</td>
+</tr>
+<tr>
+<td>Code execution</td>
+<td><code>python</code> — scripts, calculations, data processing</td>
+</tr>
+<tr>
+<td>Shell commands</td>
+<td><code>terminal</code> — file &amp; git operations</td>
+</tr>
+<tr>
+<td>File authoring</td>
+<td><code>edit_file</code> — README and docs edits</td>
+</tr>
+<tr>
+<td>Image generation</td>
+<td><code>generate_image</code> (diffusion models via Unsloth Studio)</td>
+</tr>
+<tr>
+<td>Audio &amp; speech</td>
+<td><code>generate_audio</code> (TTS, voice cloning, music, stems), <code>transcribe</code> (speech-to-text)</td>
+</tr>
+<tr>
+<td>Video generation</td>
+<td><code>generate_video</code> (text-to-video via Unsloth Studio)</td>
+</tr>
+<tr>
+<td>Model training</td>
+<td>Unsloth Studio LLM / diffusion training &amp; dataset tools</td>
+</tr>
+<tr>
+<td>Embeddings &amp; ranking</td>
+<td><code>embed</code> — vector search over docs</td>
+</tr>
+<tr>
+<td>Decision support</td>
+<td><code>system_one</code> — structured judgments over project state</td>
+</tr>
+<tr>
+<td>Reusable workflows</td>
+<td>Agent Skills (<code>create_skill</code>)</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="license">📄 License</h2>
+<p>Distributed under the MIT License. See <code>LICENSE</code> for more information.</p></div></div><div class="filebox"><div class="filehead" id="contributing">📄 CONTRIBUTING.md</div><div class="filebody"><h1 id="contributing-to-toolwisz">🤝 Contributing to Toolwisz</h1>
+<p>Thanks for helping keep Toolwisz safe, accurate, and multilingual.</p>
+<h2 id="ground-rules">Ground rules</h2>
+<ol>
+<li><strong>Docs first.</strong> Every section of the README is a summary; the
+   authoritative detail lives in <a href="docs"><code>docs/</code></a>, versioned alongside the
+   code it describes.</li>
+<li><strong>English is canonical.</strong> Guides live once, in <code>docs/guides/</code>. Language
+   folders (<code>docs/en/</code>, <code>docs/uk/</code>, <code>docs/ur/</code>, <code>docs/pa/</code>, <code>docs/ps/</code>,
+   <code>docs/sd/</code>) hold one-page indexes that link to the guides — never copy a
+   guide into a language folder, or links will break when translations land.</li>
+<li><strong>Safety is the point.</strong> Any command, script, or example you add must
+   follow the repo's safety guidance: input validation, least privilege,
+   secret handling, and isolation practices (see
+   <a href="docs/guides"><code>docs/guides/</code></a>). Snippets added to PowerShell guides must
+   pass the rules in
+   <a href="docs/guides/powershell-fault-tolerance.md">Fault-Tolerant PowerShell</a>.</li>
+<li><strong>No secrets, no real identifiers.</strong> Use placeholders in all examples and
+   logs (e.g., <code>&lt;USERNAME&gt;</code>, <code>&lt;HOSTNAME&gt;</code>, <code>&lt;SECURITY_EMAIL&gt;</code>).</li>
+<li><strong>Label anything not fully tested: ⏳ Pending verification.</strong> Any claim,
+   command, or state summary that has not been tested on a live machine must
+   carry the label <code>⏳ **Pending verification:**</code> followed by what <em>was</em> and
+   <em>wasn't</em> tested (e.g., "reported by a prior session; not re-run here").
+   Remove or update the label once the claim is verified — it is a marker for
+   future testing, never a permanent disclaimer for untested advice.</li>
+</ol>
+<h2 id="how-to-contribute">How to contribute</h2>
+<ol>
+<li>Fork the repo and create your branch:</li>
+</ol>
+<p><code>bash
+   git checkout -b fix/your-fix</code></p>
+<ol>
+<li>Add or update your language section, or improve a guide in <code>docs/guides/</code>.</li>
+<li>Check links: every relative link in your edits must resolve from the file
+   it lives in.</li>
+<li>Open a pull request describing <strong>what</strong> changed, <strong>why</strong>, and <strong>which
+   language section</strong> it affects.</li>
+</ol>
+<h2 id="reporting-security-issues">Reporting security issues</h2>
+<p>Do <strong>not</strong> open public issues for security problems — see
+<a href="SECURITY.md"><code>SECURITY.md</code></a> for the private reporting process and scope.</p>
+<h2 id="attribution">Attribution</h2>
+<p>New external projects referenced by Toolwisz should be added to the README's
+🙏 Attributions section, with their verified upstream license checked first
+(see the existing entries for the format).</p>
+<h2 id="license">License</h2>
+<p>By contributing, you agree that your contributions are licensed under the
+<a href="LICENSE">MIT License</a>.</p></div></div><div class="filebox"><div class="filehead" id="security">📄 SECURITY.md</div><div class="filebody"><h1 id="security-policy">🔒 Security Policy</h1>
+<h2 id="supported-versions">Supported Versions</h2>
+<p>Toolwisz is a documentation system — the canonical, reviewed guidance is
+always the current <code>main</code> branch. Older snapshots and translations that
+have not been synced with <code>main</code> may reference outdated or unsafe
+practices.</p>
+<table>
+<thead>
+<tr>
+<th>Version</th>
+<th>Supported</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>main</code> (latest)</td>
+<td>:white_check_mark:</td>
+</tr>
+<tr>
+<td>Older branches</td>
+<td>:x:</td>
+</tr>
+</tbody>
+</table>
+<h2 id="scope">Scope</h2>
+<p><strong>In scope</strong> (report these here):</p>
+<ul>
+<li>Misleading or unsafe instructions in <code>docs/</code> that could harm users
+  (e.g., commands that could destroy data, weaken isolation, or leak secrets)</li>
+<li>Compromised external references — links, scripts, or examples cited by the
+  docs that are now malicious or supply-chain risks</li>
+<li>Security-relevant errors in code examples shown in the guides</li>
+</ul>
+<p><strong>Out of scope</strong> (use the normal channels instead):</p>
+<ul>
+<li>Typos, formatting, or translation gaps → open a regular issue or PR</li>
+<li>Vulnerabilities in external projects referenced by Toolwisz (e.g.,
+  Varlock, Unsloth, winutil) → report those to their respective maintainers</li>
+</ul>
+<h2 id="reporting-a-vulnerability">Reporting a Vulnerability</h2>
+<p>Please <strong>do not</strong> report security issues in public GitHub issues.</p>
+<ul>
+<li><strong>Email:</strong> <a href="mailto:security@thewardstudios.cloud">security@thewardstudios.cloud</a></li>
+<li><strong>Expected initial response:</strong> best effort, target 7 days</li>
+<li><strong>If accepted:</strong> we will confirm receipt, coordinate a fix, and credit you
+  in the changelog (anonymity available on request)</li>
+<li><strong>If declined:</strong> we will explain why, where possible</li>
+</ul>
+<p>When reporting, please include:</p>
+<ol>
+<li>The file(s) and section(s) affected</li>
+<li>What a user could be harmed by, and how</li>
+<li>A suggested fix, if you have one</li>
+</ol>
+<h2 id="how-fixes-land">How fixes land</h2>
+<p>Following the repo's contributing guidelines: fork → branch
+(<code>git checkout -b fix/your-fix</code>) → PR. Security fixes are prioritized and
+merge to <code>main</code>, then flow into the language indexes in <code>docs/&lt;lang&gt;/</code>.</p>
+<hr />
+<p><em>Contributors and maintainers must not commit secrets, tokens, or personal
+identifiers into reports or fixes — use placeholders (e.g., <code>&lt;SECURITY_EMAIL&gt;</code>)
+in all examples.</em></p></div></div><div class="filebox"><div class="filehead" id="license">📄 LICENSE</div><div class="filebody"><pre><code>MIT License
+
+Copyright (c) 2026 Toolwisz contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+</code></pre></div></div></div>
+<script>
+(function () {
+  var root = document.documentElement;
+  function apply(t) { root.setAttribute('data-theme', t); }
+  apply(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  window.toggleTheme = function () {
+    apply(root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark');
+  };
+})();
+</script>
+</body></html>
